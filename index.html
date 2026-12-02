@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rutledge Jewellers — Online Photo Studio Preview</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-warm: #F4EFE8;
+    --ink: #1C1917;
+    --ink-soft: #57534E;
+    --border: #E5DDD2;
+    --border-strong: #C9BBA8;
+    --gold: #8C6D3F;
+    --gold-bg: #F7F1E6;
+    --burgundy: #5E2129;
+    --burgundy-hover: #4A181F;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  /* Top Masthead */
+  .masthead {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .masthead-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .monogram {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    background: var(--bg);
+    letter-spacing: 0.04em;
+  }
+  .brand-title {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .nav-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .nav-link:hover {
+    background: var(--surface-warm);
+    border-color: var(--border-strong);
+  }
+  .nav-link.primary {
+    background: var(--burgundy);
+    color: #fff;
+    border-color: var(--burgundy);
+  }
+  .nav-link.primary:hover {
+    background: var(--burgundy-hover);
+  }
+
+  /* Containers */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero Intro */
+  .hero {
+    padding: 44px 0 28px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border: 1px solid #E5D6BD;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    line-height: 1.18;
+    max-width: 820px;
+    margin: 0 auto 14px;
+  }
+  .hero p {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Piece Selector Strip */
+  .piece-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin: 28px 0 24px;
+  }
+  @media (max-width: 960px) {
+    .piece-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .piece-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  .piece-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 10px 10px 12px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    color: var(--ink);
+    font: inherit;
+  }
+  .piece-tab:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .piece-tab.active {
+    border-color: var(--burgundy);
+    background: #FFFDFB;
+    box-shadow: 0 6px 20px rgba(94, 33, 41, 0.12);
+  }
+  .piece-tab img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .piece-tab-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .piece-tab-price {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* Main Interactive Studio Card */
+  .studio-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .studio-card {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+  }
+
+  /* Before / After Slider Stage */
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .compare-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+  }
+  .compare-stage.loupe-active {
+    cursor: zoom-in;
+  }
+  .compare-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    display: block;
+  }
+  .before-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 50% 0 0);
+  }
+  .divider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: #FFFFFF;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .divider-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .stage-badge {
+    position: absolute;
+    top: 14px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    z-index: 7;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .badge-before {
+    left: 14px;
+    background: rgba(28, 25, 23, 0.84);
+    color: #FFFFFF;
+  }
+  .badge-after {
+    right: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  /* Jeweller's Loupe Lens */
+  .loupe-lens {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(255,255,255,0.8);
+    pointer-events: none;
+    display: none;
+    z-index: 20;
+    background-repeat: no-repeat;
+    background-color: #fff;
+  }
+  .loupe-lens.visible {
+    display: block;
+  }
+
+  /* Quick Controls Under Stage */
+  .stage-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .quick-jumps {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-soft {
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn-soft:hover {
+    background: var(--surface-warm);
+    border-color: var(--border-strong);
+  }
+  .btn-soft.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .btn-loupe.active {
+    background: var(--gold);
+    color: #FFFFFF;
+    border-color: var(--gold);
+  }
+  .drag-hint {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    text-align: center;
+    background: var(--surface-warm);
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+
+  /* Right Panel: Piece Info & Style Buttons */
+  .panel-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+  }
+  .panel-cat {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .panel-title {
+    font-size: 1.65rem;
+    line-height: 1.22;
+    margin-bottom: 6px;
+  }
+  .panel-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .style-heading {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .style-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .style-btn {
+    width: 100%;
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.15s;
+  }
+  .style-btn:hover {
+    border-color: var(--border-strong);
+    background: #FDFBF8;
+  }
+  .style-btn.active {
+    border-color: var(--burgundy);
+    background: #FDF7F7;
+    box-shadow: 0 4px 16px rgba(94, 33, 41, 0.1);
+  }
+  .style-btn-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+    display: block;
+  }
+  .style-btn-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    display: block;
+  }
+  .style-check {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: transparent;
+  }
+  .style-btn.active .style-check {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: #FFFFFF;
+  }
+
+  .fixes-box {
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .fixes-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .fixes-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.93rem;
+    color: var(--ink);
+  }
+  .fixes-list li {
+    margin-bottom: 6px;
+  }
+  .fixes-list li:last-child { margin-bottom: 0; }
+
+  /* Section Divider */
+  .section, #compare {
+    scroll-margin-top: 96px;
+  }
+  .section {
+    padding: 64px 0 16px;
+  }
+  .section-head {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 28px;
+  }
+  .section-head h2 {
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    margin-bottom: 10px;
+  }
+  .section-head p {
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* Storefront Mockup Section */
+  .store-shell {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .store-topbar {
+    background: #FCFBF9;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .store-wordmark {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .store-sub {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .store-switch {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--surface-warm);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .store-mode-btn {
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .store-mode-btn:hover {
+    background: rgba(255,255,255,0.65);
+  }
+  .store-mode-btn.active {
+    background: var(--burgundy);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(94, 33, 41, 0.22);
+  }
+  .store-banner {
+    padding: 14px 28px;
+    background: var(--gold-bg);
+    border-bottom: 1px solid #E8DACA;
+    font-size: 0.95rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .store-grid {
+    padding: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 860px) {
+    .store-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .store-grid { grid-template-columns: 1fr; }
+  }
+  .product-card {
+    cursor: pointer;
+    transition: transform 0.16s;
+  }
+  .product-card:hover {
+    transform: translateY(-3px);
+  }
+  .product-img-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #EFEAE2;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .product-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s;
+  }
+  .product-card-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .product-card-price {
+    font-size: 0.96rem;
+    color: var(--ink-soft);
+  }
+  .product-card-cta {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+
+  /* Consistent Hand Section */
+  .hand-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 800px) {
+    .hand-grid { grid-template-columns: 1fr; }
+  }
+  .hand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hand-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+  .hand-card-body {
+    padding: 16px 20px 20px;
+  }
+  .hand-card-title {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .hand-card-price {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* Trust / How It Works Strip */
+  .trust-strip {
+    margin: 56px 0 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 800px) {
+    .trust-strip { grid-template-columns: 1fr; }
+  }
+  .trust-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .trust-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 24px 48px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+  footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="monogram">RJ</div>
+      <div>
+        <div class="brand-title">Rutledge Jewellers</div>
+        <div class="brand-sub">Online Photo Studio Preview · Vintage &amp; Estate</div>
+      </div>
+    </div>
+    <nav class="nav-pills">
+      <a class="nav-link" href="#compare">Before &amp; After Slider</a>
+      <a class="nav-link primary" href="#storefront">Try Your Online Store</a>
+      <a class="nav-link" href="#consistent-hand">Same-Hand Rings</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Intro -->
+  <section class="hero">
+    <div class="eyebrow">Built Using 6 Real Rutledge Shopify Pieces</div>
+    <h1>Let your vintage pieces shine online — without changing a single stone or prong.</h1>
+    <p>Tap any piece below, drag the handle left and right, and try different studio looks. Every photo starts from your real store photograph and keeps the piece faithful.</p>
+  </section>
+
+  <!-- Piece Switcher -->
+  <div class="piece-strip" id="pieceStrip"></div>
+
+  <!-- Interactive Before / After Studio -->
+  <section class="studio-card" id="compare">
+    <div class="stage-wrap">
+      <div class="compare-stage" id="compareStage">
+        <img id="afterImg" src="" alt="Enhanced jewelry photo" />
+        <div class="before-layer" id="beforeLayer">
+          <img id="beforeImg" src="" alt="Original website photo" />
+        </div>
+        <div class="divider-line" id="dividerLine"></div>
+        <div class="divider-handle" id="dividerHandle">◀ ▶</div>
+        <div class="stage-badge badge-before">BEFORE · Current Website</div>
+        <div class="stage-badge badge-after" id="afterBadge">AFTER · Crisp White Studio</div>
+        <div class="loupe-lens" id="loupeLens"></div>
+      </div>
+
+      <div class="drag-hint" id="dragHint">
+        <strong>Tip:</strong> Drag the burgundy circle left &amp; right to compare — or tap a quick button below.
+      </div>
+
+      <div class="stage-controls">
+        <div class="quick-jumps">
+          <button class="btn-soft" id="jumpBefore" type="button">Show Original</button>
+          <button class="btn-soft active" id="jumpSplit" type="button">50 / 50 Split</button>
+          <button class="btn-soft" id="jumpAfter" type="button">Show Enhanced</button>
+        </div>
+        <button class="btn-soft btn-loupe" id="toggleLoupe" type="button">🔍 Inspect Close-Up (Loupe)</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel-header">
+        <div class="panel-cat" id="pieceCat"></div>
+        <h2 class="panel-title" id="pieceTitle"></h2>
+        <div class="panel-price" id="piecePrice"></div>
+      </div>
+
+      <div class="style-heading">Choose a Studio Look</div>
+      <div class="style-list" id="styleList">
+        <button class="style-btn active" data-style="studio" type="button">
+          <span>
+            <span class="style-btn-title">Crisp White Studio</span>
+            <span class="style-btn-desc">Pure white sweep, crisp diamond sparkle, clean polished metal — ideal for your main catalog photo.</span>
+          </span>
+          <span class="style-check">✓</span>
+        </button>
+        <button class="style-btn" data-style="editorial" type="button">
+          <span>
+            <span class="style-btn-title">Warm Boutique Stone</span>
+            <span class="style-btn-desc">Soft morning window light on pale travertine stone — warm, inviting feel for estate and antique pieces.</span>
+          </span>
+          <span class="style-check">✓</span>
+        </button>
+        <button class="style-btn" data-style="worn" type="button">
+          <span>
+            <span class="style-btn-title" id="wornBtnTitle">Worn for Scale</span>
+            <span class="style-btn-desc" id="wornBtnDesc">Natural hand, wool lapel, or ear close-up so online buyers instantly see the real size.</span>
+          </span>
+          <span class="style-check">✓</span>
+        </button>
+      </div>
+
+      <div class="fixes-box">
+        <div class="fixes-title">What was improved on this piece</div>
+        <ul class="fixes-list" id="fixesList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Storefront Before / After Toggle -->
+  <section class="section" id="storefront">
+    <div class="section-head">
+      <h2>See Your Whole Online Store Transform in One Click</h2>
+      <p>Switch between your current Shopify photos and each studio look to see how cohesive your vintage collection feels as a grid. Tap any piece to inspect it up close.</p>
+    </div>
+
+    <div class="store-shell">
+      <div class="store-topbar">
+        <div>
+          <div class="store-wordmark">Rutledge Jewellers</div>
+          <div class="store-sub">shop.rutledgejewellers.com · Vintage &amp; One of a Kind</div>
+        </div>
+        <div class="store-switch" id="storeSwitch">
+          <button class="store-mode-btn" data-mode="original" type="button">Current Website Photos</button>
+          <button class="store-mode-btn active" data-mode="studio" type="button">Crisp White Studio</button>
+          <button class="store-mode-btn" data-mode="editorial" type="button">Warm Boutique Stone</button>
+          <button class="store-mode-btn" data-mode="worn" type="button">Worn / Lifestyle</button>
+        </div>
+      </div>
+
+      <div class="store-banner" id="storeBanner">
+        <span><strong>Showing: Crisp White Studio</strong> — uniform white sweep, clean reflections, and lively stones across every card.</span>
+        <span style="color: var(--ink-soft);">Click any piece to open its Before/After slider</span>
+      </div>
+
+      <div class="store-grid" id="storeGrid"></div>
+    </div>
+  </section>
+
+  <!-- Consistent Hand Showcase -->
+  <section class="section" id="consistent-hand">
+    <div class="section-head">
+      <h2>One Natural Hand Across Your Entire Ring Case</h2>
+      <p>Instead of plastic-looking AI hands or mismatched stock models, we use one realistic, un-airbrushed hand in natural window light — so your whole website looks photographed in one sitting.</p>
+    </div>
+
+    <div class="hand-grid">
+      <div class="hand-card">
+        <img src="showcase/worn_double_halo_ring.jpg" alt="Double Halo Diamond Ring on natural hand" />
+        <div class="hand-card-body">
+          <div class="hand-card-title">Double Halo Diamond Ring</div>
+          <div class="hand-card-price">$1,295.00 CAD</div>
+        </div>
+      </div>
+      <div class="hand-card">
+        <img src="showcase/worn_tanzanite_ring.jpg" alt="Oval Tanzanite and Diamond Ring on natural hand" />
+        <div class="hand-card-body">
+          <div class="hand-card-title">Oval Tanzanite &amp; Diamond Ring</div>
+          <div class="hand-card-price">$1,800.00 CAD</div>
+        </div>
+      </div>
+      <div class="hand-card">
+        <img src="showcase/worn_blue_diamond_ring.jpg" alt="Two Tone Round Blue Diamond Ring on natural hand" />
+        <div class="hand-card-body">
+          <div class="hand-card-title">Two-Tone Blue Diamond Ring</div>
+          <div class="hand-card-price">$6,795.00 CAD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust & Workflow Reassurance -->
+  <section class="trust-strip">
+    <div class="trust-item">
+      <h3>Original Photo Always Kept</h3>
+      <p>Your raw camera photo is never overwritten. Staff can always compare side-by-side or switch back with one tap.</p>
+    </div>
+    <div class="trust-item">
+      <h3>Staff Approve Everything</h3>
+      <p>Nothing ever goes to Shopify automatically. A person at Rutledge reviews the clean photo and clicks Accept first.</p>
+    </div>
+    <div class="trust-item">
+      <h3>Ready in Seconds, Not Days</h3>
+      <p>No shipping estate pieces out to photographers or spending hours retouching marble seams, wax putty, and plastic stands.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Prepared for Rutledge Jewellers · Uxbridge, Ontario 
+</footer>
+
+<script>
+const PIECES = [
+  {
+    id: "blue_diamond_ring",
+    shortName: "Blue Diamond Ring",
+    title: "“One of a Kind” Two-Tone Round Blue Diamond Ring",
+    category: "Vintage & One-of-a-Kind Ring",
+    price: "$6,795.00 CAD",
+    wornLabel: "On the Hand (Same Model)",
+    wornDesc: "Placed on Rutledge's consistent natural hand in soft morning light so buyers see the wide statement-band scale.",
+    original: "originals/blue_diamond_ring.jpg",
+    studio: "showcase/studio_blue_diamond_ring.jpg",
+    editorial: "showcase/editorial_blue_diamond_ring.jpg",
+    worn: "showcase/worn_blue_diamond_ring.jpg",
+    fixes: [
+      "Removed the yellow wax putty stuck to the upper-right prong.",
+      "Brought crisp dark-and-white sparkle to the icy-blue center diamond and all 6 bezel diamonds.",
+      "Sharpened the twisted yellow-gold rope borders and replaced the grey marble tile."
+    ]
+  },
+  {
+    id: "tanzanite_ring",
+    shortName: "Tanzanite Ring",
+    title: "Oval Tanzanite & Diamond Ring",
+    category: "Vintage Ring",
+    price: "$1,800.00 CAD",
+    wornLabel: "On the Hand (Same Model)",
+    wornDesc: "Worn on the exact same natural hand in daylight — shows true cocktail-ring height and natural violet-blue depth.",
+    original: "originals/tanzanite_ring.jpg",
+    studio: "showcase/studio_tanzanite_ring.jpg",
+    editorial: "showcase/editorial_tanzanite_ring.jpg",
+    worn: "showcase/worn_tanzanite_ring.jpg",
+    fixes: [
+      "Cleaned fingerprint smudges off the tanzanite, lint hairs off the surface, and dark grime inside the band.",
+      "Woke up all 6 side diamonds from flat grey glass to crisp sparkle.",
+      "Preserved the exact 3-ribbed sculpted band — even the inner 14K hallmark."
+    ]
+  },
+  {
+    id: "opal_brooch",
+    shortName: "Opal & Diamond Brooch",
+    title: "18kt Opal & Diamond Wreath Brooch",
+    category: "Vintage Brooch",
+    price: "$2,900.00 CAD",
+    wornLabel: "Pinned on a Wool Lapel",
+    wornDesc: "Pinned on dark espresso wool so the pastel play-of-color in all 13 opals pops and buyers see true brooch size.",
+    original: "originals/opal_brooch.jpg",
+    studio: "showcase/studio_opal_brooch.jpg",
+    editorial: "showcase/editorial_opal_brooch.jpg",
+    worn: "showcase/worn_opal_brooch.jpg",
+    fixes: [
+      "Removed the white plastic riser block and the harsh grey line cutting through the wreath.",
+      "Kept all 13 opals (with their exact natural colour patches) and all 26 diamonds untouched.",
+      "Warmed the 18k yellow gold and added a clean, grounded shadow."
+    ]
+  },
+  {
+    id: "double_halo_ring",
+    shortName: "Double Halo Ring",
+    title: "Double Halo Split-Shank Diamond Ring",
+    category: "Diamond Ring",
+    price: "$1,295.00 CAD",
+    wornLabel: "On the Hand (Same Model)",
+    wornDesc: "Shown on the exact same natural hand so customers can compare ring proportions side-by-side.",
+    original: "originals/double_halo_ring.jpg",
+    studio: "showcase/studio_double_halo_ring.jpg",
+    editorial: "showcase/editorial_double_halo_ring.jpg",
+    worn: "showcase/worn_double_halo_ring.jpg",
+    fixes: [
+      "Cleared the milky grey lightbox haze so the center diamond and both octagonal halos genuinely sparkle.",
+      "Sharpened the soft-focused split pavé shank to edge-to-edge macro clarity.",
+      "Replaced the dingy beige tile with a pure gallery-white sweep."
+    ]
+  },
+  {
+    id: "filigree_brooch",
+    shortName: "Art Deco Filigree Brooch",
+    title: "10kt Art Deco Sapphire & Diamond Filigree Brooch",
+    category: "Antique Brooch",
+    price: "$995.00 CAD",
+    wornLabel: "Pinned on Navy Cashmere",
+    wornDesc: "Pinned on deep navy cashmere so every delicate openwork filigree swirl stands out sharply.",
+    original: "originals/filigree_brooch.jpg",
+    studio: "showcase/studio_filigree_brooch.jpg",
+    editorial: "showcase/editorial_filigree_brooch.jpg",
+    worn: "showcase/worn_filigree_brooch.jpg",
+    fixes: [
+      "Removed the white plastic ledge, dark horizontal shadow bar, and corner tarnish spot.",
+      "Preserved all 3 white diamonds, all 8 square blue sapphires, and the intricate 1920s filigree metalwork.",
+      "Restored bright white-gold contrast and deep royal-blue clarity in the sapphires."
+    ]
+  },
+  {
+    id: "amethyst_earrings",
+    shortName: "Amethyst Drop Earrings",
+    title: "“One of a Kind” Oval Amethyst & Diamond Drop Earrings",
+    category: "Vintage Earrings",
+    price: "$1,995.00 CAD",
+    wornLabel: "Worn Editorial Close-Up",
+    wornDesc: "Natural daylight ear close-up (real skin texture, no plastic AI look) showing true drop length and rich purple glow.",
+    original: "originals/amethyst_earrings.jpg",
+    studio: "showcase/studio_amethyst_earrings.jpg",
+    editorial: "showcase/editorial_amethyst_earrings.jpg",
+    worn: "showcase/worn_amethyst_earrings.jpg",
+    fixes: [
+      "Completely removed the bulky white plastic T-stand and metal tabs sticking out the top.",
+      "Deepened the washed-out amethysts into luminous royal violet with crisp diamond leaf clusters.",
+      "Polished the 14k yellow gold leverbacks and bezels with clean studio reflections."
+    ]
+  }
+];
+
+const STYLE_NAMES = {
+  studio: "AFTER · Crisp White Studio",
+  editorial: "AFTER · Warm Boutique Stone",
+  worn: "AFTER · Worn for Scale"
+};
+
+const STORE_BANNERS = {
+  original: "<strong>Showing: Current Website Photos</strong> — notice the uneven grey tiles, plastic stands, and flat lighting across cards.",
+  studio: "<strong>Showing: Crisp White Studio</strong> — uniform pure-white sweep, sharp stone brilliance, and clean reflections across every card.",
+  editorial: "<strong>Showing: Warm Boutique Stone</strong> — cohesive morning window light on pale travertine tailored for vintage &amp; estate jewellery.",
+  worn: "<strong>Showing: Worn / Lifestyle</strong> — natural hands, wool lapels, and ear close-ups that give buyers instant confidence in real size."
+};
+
+let activePieceIdx = 0;
+let activeStyle = "studio";
+let splitPct = 50;
+let loupeOn = false;
+let dragging = false;
+let storeMode = "studio";
+
+const pieceStrip = document.getElementById("pieceStrip");
+const beforeImg = document.getElementById("beforeImg");
+const afterImg = document.getElementById("afterImg");
+const beforeLayer = document.getElementById("beforeLayer");
+const dividerLine = document.getElementById("dividerLine");
+const dividerHandle = document.getElementById("dividerHandle");
+const compareStage = document.getElementById("compareStage");
+const afterBadge = document.getElementById("afterBadge");
+const loupeLens = document.getElementById("loupeLens");
+const dragHint = document.getElementById("dragHint");
+
+function setSplit(pct) {
+  splitPct = Math.max(0, Math.min(100, pct));
+  beforeLayer.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+  dividerLine.style.left = `${splitPct}%`;
+  dividerHandle.style.left = `clamp(28px, ${splitPct}%, calc(100% - 28px))`;
+  document.getElementById("jumpBefore").classList.toggle("active", splitPct >= 95);
+  document.getElementById("jumpSplit").classList.toggle("active", splitPct > 5 && splitPct < 95);
+  document.getElementById("jumpAfter").classList.toggle("active", splitPct <= 5);
+}
+
+function renderPieceStrip() {
+  pieceStrip.innerHTML = "";
+  PIECES.forEach((p, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "piece-tab" + (idx === activePieceIdx ? " active" : "");
+    btn.innerHTML = `
+      <img src="${p.studio}" alt="${p.shortName}" />
+      <span class="piece-tab-name">${p.shortName}</span>
+      <span class="piece-tab-price">${p.price.replace(" CAD", "")}</span>
+    `;
+    btn.addEventListener("click", () => {
+      activePieceIdx = idx;
+      renderStage();
+      renderPieceStrip();
+    });
+    pieceStrip.appendChild(btn);
+  });
+}
+
+function renderStage() {
+  const p = PIECES[activePieceIdx];
+  beforeImg.src = p.original;
+  afterImg.src = p[activeStyle];
+  afterBadge.textContent = STYLE_NAMES[activeStyle];
+  document.getElementById("pieceCat").textContent = p.category;
+  document.getElementById("pieceTitle").textContent = p.title;
+  document.getElementById("piecePrice").textContent = p.price;
+  document.getElementById("wornBtnTitle").textContent = p.wornLabel;
+  document.getElementById("wornBtnDesc").textContent = p.wornDesc;
+
+  const ul = document.getElementById("fixesList");
+  ul.innerHTML = p.fixes.map(f => `<li>${f}</li>`).join("");
+
+  document.querySelectorAll(".style-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.style === activeStyle);
+  });
+
+  // If switching to Worn, jump cleanly to show the full Worn image (10% split) so the whole hand/lapel is immediately clear
+  if (activeStyle === "worn") {
+    setSplit(0);
+  } else if (splitPct === 0 || splitPct === 100) {
+    setSplit(50);
+  }
+}
+
+document.querySelectorAll(".style-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeStyle = btn.dataset.style;
+    renderStage();
+  });
+});
+
+document.getElementById("jumpBefore").addEventListener("click", () => setSplit(100));
+document.getElementById("jumpSplit").addEventListener("click", () => setSplit(50));
+document.getElementById("jumpAfter").addEventListener("click", () => setSplit(0));
+
+const toggleLoupeBtn = document.getElementById("toggleLoupe");
+toggleLoupeBtn.addEventListener("click", () => {
+  loupeOn = !loupeOn;
+  toggleLoupeBtn.classList.toggle("active", loupeOn);
+  compareStage.classList.toggle("loupe-active", loupeOn);
+  if (!loupeOn) {
+    loupeLens.classList.remove("visible");
+    dragHint.innerHTML = "<strong>Tip:</strong> Drag the burgundy circle left &amp; right to compare — or tap a quick button below.";
+  } else {
+    dragHint.innerHTML = "<strong>Loupe active (2.4× zoom):</strong> Move your cursor or finger over the photo to inspect prongs, stones, and metalwork. Tap Loupe again to drag the slider.";
+  }
+});
+
+function updateSliderFromEvent(e) {
+  const rect = compareStage.getBoundingClientRect();
+  const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+  setSplit((x / rect.width) * 100);
+}
+
+function updateLoupe(e) {
+  const rect = compareStage.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+    loupeLens.classList.remove("visible");
+    return;
+  }
+  const zoom = 2.4;
+  const lensW = 210;
+  const src = (x / rect.width) * 100 < splitPct ? beforeImg.src : afterImg.src;
+  loupeLens.style.backgroundImage = `url("${src}")`;
+  loupeLens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+  loupeLens.style.backgroundPosition = `${-(x * zoom - lensW / 2)}px ${-(y * zoom - lensW / 2)}px`;
+  loupeLens.style.left = `${x - lensW / 2}px`;
+  loupeLens.style.top = `${y - lensW / 2}px`;
+  loupeLens.classList.add("visible");
+}
+
+compareStage.addEventListener("pointerdown", e => {
+  if (loupeOn) {
+    updateLoupe(e);
+    return;
+  }
+  dragging = true;
+  compareStage.setPointerCapture(e.pointerId);
+  updateSliderFromEvent(e);
+});
+compareStage.addEventListener("pointermove", e => {
+  if (loupeOn) {
+    updateLoupe(e);
+    return;
+  }
+  if (dragging) updateSliderFromEvent(e);
+});
+compareStage.addEventListener("pointerup", () => { dragging = false; });
+compareStage.addEventListener("pointerleave", () => {
+  dragging = false;
+  loupeLens.classList.remove("visible");
+});
+
+// Storefront Grid Renderer
+const storeGrid = document.getElementById("storeGrid");
+const storeBanner = document.getElementById("storeBanner");
+
+function renderStoreGrid() {
+  storeBanner.innerHTML = `<span>${STORE_BANNERS[storeMode]}</span><span style="color: var(--ink-soft);">Click any piece to inspect up close</span>`;
+  storeGrid.innerHTML = "";
+  PIECES.forEach((p, idx) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-img-box">
+        <img src="${p[storeMode]}" alt="${p.title}" />
+      </div>
+      <div class="product-card-title">${p.title}</div>
+      <div class="product-card-price">${p.price.replace(" CAD", "")}</div>
+      <span class="product-card-cta">Inspect before &amp; after →</span>
+    `;
+    card.addEventListener("click", () => {
+      activePieceIdx = idx;
+      if (storeMode !== "original") activeStyle = storeMode;
+      renderStage();
+      renderPieceStrip();
+      document.getElementById("compare").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    storeGrid.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".store-mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    storeMode = btn.dataset.mode;
+    document.querySelectorAll(".store-mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderStoreGrid();
+  });
+});
+
+// Init
+renderPieceStrip();
+renderStage();
+setSplit(50);
+renderStoreGrid();
+</script>
+</body>
+</html>
